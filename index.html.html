@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Marripati Sahithi's personal portfolio - engineering, programming, web development, and photography.">
+<title>Marripati Sahithi | Portfolio</title>
+<style>
+:root{
+  --bg:#faf7f2;
+  --surface:#ffffff;
+  --surface-alt:#f1ebe1;
+  --ink:#231f20;
+  --muted:#635c55;
+  --accent:#b85d3b;
+  --accent-dark:#7d3b22;
+  --sage:#4f6d63;
+  --border:#e5ddd0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Plus Jakarta Sans",Inter,system-ui,-apple-system,sans-serif;
+  line-height:1.65;
+}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{width:min(1060px,90%);margin:auto}
+
+/* Topbar */
+header{
+  position:sticky;top:0;z-index:20;
+  background:rgba(250,247,242,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+.topbar{
+  height:68px;display:flex;align-items:center;justify-content:space-between;
+}
+.logo{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:1.3rem;font-weight:700;color:var(--ink);letter-spacing:-.02em;
+}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:24px;font-size:.9rem;font-weight:600}
+nav a{color:var(--muted)}
+nav a:hover{color:var(--accent);text-decoration:none}
+
+/* Hero */
+.hero{
+  padding:84px 0 70px;
+  background:radial-gradient(circle at 12% 20%, #efe4d6 0%, transparent 45%),
+             radial-gradient(circle at 88% 75%, #e3ece7 0%, transparent 45%);
+}
+.hero-wrap{
+  display:grid;grid-template-columns:1.25fr .85fr;gap:48px;align-items:center;
+}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--border);
+  font-size:.8rem;font-weight:700;color:var(--accent);
+  letter-spacing:.06em;text-transform:uppercase;
+}
+.hero h1{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(2.5rem,5.5vw,4.3rem);
+  line-height:1.08;margin:18px 0;font-weight:700;letter-spacing:-.02em;
+}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero p{font-size:1.08rem;color:var(--muted);max-width:580px;margin:0 0 28px}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  padding:12px 22px;border-radius:10px;font-weight:700;font-size:.94rem;
+  display:inline-flex;align-items:center;gap:8px;transition:.2s ease;
+}
+.btn-fill{background:var(--accent);color:#fff;border:1px solid var(--accent)}
+.btn-fill:hover{background:var(--accent-dark);text-decoration:none}
+.btn-outline{background:var(--surface);color:var(--ink);border:1px solid var(--border)}
+.btn-outline:hover{border-color:var(--accent);text-decoration:none}
+
+/* Viewfinder Profile Card */
+.frame-card{
+  background:var(--surface);
+  padding:18px 18px 26px;
+  border-radius:18px;
+  border:1px solid var(--border);
+  box-shadow:0 18px 40px rgba(35,31,32,.07);
+  transform:rotate(1.5deg);
+}
+.viewfinder{
+  aspect-ratio:4/3;
+  border-radius:12px;
+  background:linear-gradient(155deg,#2c473e 0%,#5c7a6b 55%,#d59b6c 100%);
+  position:relative;
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:18px;color:#fff;
+}
+.vf-corners{
+  display:flex;justify-content:space-between;font-family:monospace;font-size:.78rem;opacity:.85;
+}
+.vf-center{
+  text-align:center;margin:auto;
+}
+.vf-center .initials{
+  font-family:Georgia,serif;font-size:3.2rem;font-weight:700;letter-spacing:.08em;
+}
+.vf-center span{
+  display:block;font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;opacity:.9;margin-top:4px;
+}
+.frame-caption{
+  margin-top:14px;display:flex;justify-content:space-between;align-items:center;
+  font-size:.86rem;color:var(--muted);
+}
+.frame-caption strong{color:var(--ink);font-family:Georgia,serif}
+
+/* Sections */
+section{padding:72px 0}
+.sec-alt{background:var(--surface-alt)}
+.sec-title{margin-bottom:34px}
+.sec-title span{
+  display:block;font-size:.78rem;font-weight:800;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:6px;
+}
+.sec-title h2{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:2rem;margin:0;line-height:1.18;
+}
+
+/* About & Split */
+.split-2{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
+.panel{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:18px;padding:28px;
+}
+.panel h3{margin:0 0 12px;font-size:1.2rem}
+.panel p{margin:0 0 14px;color:var(--muted)}
+.panel p:last-child{margin-bottom:0}
+.meta-list{display:grid;gap:12px}
+.meta-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 16px;border-radius:12px;background:var(--bg);
+  border:1px solid var(--border);font-size:.93rem;
+}
+.meta-row strong{color:var(--ink)}
+.meta-row span{color:var(--muted);text-align:right}
+
+/* Interests Grid */
+.hobby-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:24px}
+.hobby{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:22px;
+}
+.hobby-icon{font-size:1.7rem;margin-bottom:10px;display:block}
+.hobby h4{margin:0 0 6px;font-size:1.05rem}
+.hobby p{margin:0;font-size:.9rem;color:var(--muted)}
+
+/* Projects */
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.proj-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;
+}
+.proj-tag{
+  display:inline-block;font-size:.74rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.08em;padding:4px 10px;border-radius:6px;
+  background:#f4e6dc;color:var(--accent-dark);margin-bottom:12px;
+}
+.proj-card h3{margin:0 0 10px;font-size:1.18rem}
+.proj-card p{margin:0;color:var(--muted);font-size:.94rem}
+
+/* Skills & Education */
+.tag-cloud{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.tag{
+  padding:7px 13px;border-radius:8px;font-size:.86rem;font-weight:600;
+  background:var(--bg);border:1px solid var(--border);color:var(--ink);
+}
+.edu-block{padding:16px 0;border-bottom:1px solid var(--border)}
+.edu-block:last-child{border-bottom:none;padding-bottom:0}
+.edu-block:first-of-type{padding-top:4px}
+.edu-block h4{margin:0 0 4px;font-size:1.02rem}
+.edu-block p{margin:0;font-size:.9rem;color:var(--muted)}
+
+/* Contact */
+.contact-banner{
+  background:linear-gradient(135deg,#2a3c36,#486358);
+  color:#fff;border-radius:22px;padding:38px;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;
+}
+.contact-banner h2{
+  font-family:Georgia,serif;font-size:1.95rem;margin:0 0 10px;
+}
+.contact-banner p{margin:0;color:#dce6e1;font-size:.98rem}
+.contact-actions{display:flex;flex-direction:column;gap:10px}
+.contact-pill{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+  color:#fff;padding:11px 16px;border-radius:10px;font-size:.9rem;font-weight:600;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.contact-pill:hover{background:rgba(255,255,255,.2);text-decoration:none}
+
+footer{
+  padding:28px 0;text-align:center;font-size:.86rem;color:var(--muted);
+  border-top:1px solid var(--border);
+}
+
+@media(max-width:860px){
+  .hero-wrap,.split-2,.proj-grid,.contact-banner{grid-template-columns:1fr}
+  .frame-card{transform:none;max-width:380px;margin:auto}
+}
+@media(max-width:560px){
+  .topbar{height:auto;padding:14px 0;flex-direction:column;gap:10px}
+  nav{gap:14px;flex-wrap:wrap;justify-content:center}
+  .hero{padding:52px 0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container topbar">
+    <a class="logo" href="#top">Sahithi<span>.</span></a>
+    <nav aria-label="Primary Navigation">
+      <a href="#story">About</a>
+      <a href="#passions">Interests</a>
+      <a href="#work">Projects</a>
+      <a href="#academics">Academics</a>
+      <a href="#connect">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-wrap">
+      <div>
+        <div class="badge">CSE Student · Aspiring Photographer</div>
+        <h1>Hi, I'm <em>Marripati Sahithi</em> — building with code &amp; framing nature.</h1>
+        <p>First-year Computer Science and Engineering student from Nellore, Andhra Pradesh. Alongside learning programming and front-end web development, I stay curious by reading books, sketching, listening to music, exploring new things, and capturing nature through photography.</p>
+        <div class="cta-row">
+          <a class="btn btn-fill" href="#work">Explore Projects</a>
+          <a class="btn btn-outline" href="#passions">Interests That Keep Me Curious</a>
+        </div>
+      </div>
+
+      <div class="frame-card" aria-label="Photography inspired profile card">
+        <div class="viewfinder">
+          <div class="vf-corners"><span>[ + ] RAW</span><span>ISO 100 · f/2.8</span></div>
+          <div class="vf-center">
+            <div class="initials">MS</div>
+            <span>Logic &amp; Lens</span>
+          </div>
+          <div class="vf-corners"><span>NELLORE · AP</span><span>2026</span></div>
+        </div>
+        <div class="frame-caption">
+          <strong>Marripati Sahithi</strong>
+          <span>B.E. CSE · Nature Observer</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="story">
+    <div class="container">
+      <div class="sec-title">
+        <span>Who I Am</span>
+        <h2>Where structured engineering meets visual curiosity.</h2>
+      </div>
+      <div class="split-2">
+        <div class="panel">
+          <h3>My Journey So Far</h3>
+          <p>I am Marripati Sahithi from Nellore, Andhra Pradesh, currently pursuing my Bachelor of Engineering in Computer Science and Engineering (2026–2030). My coursework builds a strong foundation in C programming, front-end web technologies, digital logic design, and agile software practices.</p>
+          <p>Beyond academics, I love discovering new ideas through books and everyday exploration, while working toward my dream of becoming a photographer who captures authentic moments in nature.</p>
+        </div>
+        <div class="meta-list">
+          <div class="meta-row"><strong>Location</strong><span>Nellore, Andhra Pradesh</span></div>
+          <div class="meta-row"><strong>Field of Study</strong><span>B.E. Computer Science &amp; Engineering</span></div>
+          <div class="meta-row"><strong>Creative Aspiration</strong><span>Photography &amp; Visual Storytelling</span></div>
+          <div class="meta-row"><strong>Languages</strong><span>Telugu, English, Hindi</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interests Section -->
+  <section id="passions" class="sec-alt">
+    <div class="container">
+      <div class="sec-title">
+        <span>Outside the Classroom</span>
+        <h2>Interests that keep me curious.</h2>
+      </div>
+      <div class="hobby-grid">
+        <div class="hobby">
+          <span class="hobby-icon" aria-hidden="true">📷</span>
+          <h4>Photography</h4>
+          <p>Taking pictures of nature, landscapes, and natural light—pursuing my dream of becoming a photographer.</p>
+        </div>
+        <div class="hobby">
+          <span class="hobby-icon" aria-hidden="true">📚</span>
+          <h4>Reading Books</h4>
+          <p>Diving into stories and ideas that broaden perspective, spark imagination, and fuel lifelong learning.</p>
+        </div>
+        <div class="hobby">
+          <span class="hobby-icon" aria-hidden="true">✏️</span>
+          <h4>Drawing</h4>
+          <p>Sketching by hand to express creativity and sharpen my sense of composition, balance, and visual detail.</p>
+        </div>
+        <div class="hobby">
+          <span class="hobby-icon" aria-hidden="true">🎧</span>
+          <h4>Listening to Music</h4>
+          <p>Finding focus, calm, and creative inspiration through music while studying, sketching, or exploring.</p>
+        </div>
+        <div class="hobby">
+          <span class="hobby-icon" aria-hidden="true">🌱</span>
+          <h4>Exploring New Things</h4>
+          <p>Stepping out of my comfort zone to try new tools, skills, creative hobbies, and perspectives.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="work">
+    <div class="container">
+      <div class="sec-title">
+        <span>Coursework &amp; Projects</span>
+        <h2>Academic projects &amp; presentations.</h2>
+      </div>
+      <div class="proj-grid">
+        <article class="proj-card">
+          <div>
+            <span class="proj-tag">FFS Mini Project</span>
+            <h3>Blood Donation System Concept</h3>
+            <p>Designed a structured mini project on blood donation awareness and donor coordination as part of Foundations of Future Skills coursework.</p>
+          </div>
+        </article>
+        <article class="proj-card">
+          <div>
+            <span class="proj-tag">Design Thinking &amp; Term Paper</span>
+            <h3>Converting Air into Water</h3>
+            <p>Created a presentation and term paper exploring atmospheric water generation concepts to address sustainable water access.</p>
+          </div>
+        </article>
+        <article class="proj-card">
+          <div>
+            <span class="proj-tag">C Programming Lab</span>
+            <h3>Matrix &amp; Array Utilities</h3>
+            <p>Built console programs in C for 2D matrix transposition, array element insertion, and pointer operations verified on CodeTantra.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Academics & Skills Section -->
+  <section id="academics" class="sec-alt">
+    <div class="container">
+      <div class="sec-title">
+        <span>Background</span>
+        <h2>Education, certification &amp; skills.</h2>
+      </div>
+      <div class="split-2">
+        <div class="panel">
+          <h3>Education &amp; Certification</h3>
+          <div class="edu-block">
+            <h4>B.E. Computer Science and Engineering</h4>
+            <p>2026 – 2030 · Currently Pursuing</p>
+          </div>
+          <div class="edu-block">
+            <h4>Higher Secondary (Intermediate — State Board)</h4>
+            <p>2026 · Score: 956 / 1000 (95.6%)</p>
+          </div>
+          <div class="edu-block">
+            <h4>Secondary Education (CBSE — Class X)</h4>
+            <p>2024 · Score: 429 / 500 (85.8%)</p>
+          </div>
+          <div class="edu-block">
+            <h4>Certification: Software Engineering &amp; Agile</h4>
+            <p>Completed certification course in Software Engineering and Agile Software Engineering (2026)</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Programming, Web &amp; Core Skills</h3>
+          <p>Building a strong technical foundation alongside visual creativity and structured problem-solving:</p>
+          <div class="tag-cloud">
+            <span class="tag">C</span>
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Digital Logic Design</span>
+            <span class="tag">Agile &amp; Software Engineering</span>
+            <span class="tag">Design Thinking</span>
+            <span class="tag">CodeTantra</span>
+            <span class="tag">Photography &amp; Composition</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="connect">
+    <div class="container">
+      <div class="contact-banner">
+        <div>
+          <h2>Let's connect over code or photography.</h2>
+          <p>Based in Nellore, Andhra Pradesh. Open to summer internships, collaborative projects, and creative conversations.</p>
+        </div>
+        <div class="contact-actions">
+          <a class="contact-pill" href="mailto:sahiti.maripati@gmail.com"><span>Email: sahiti.maripati@gmail.com</span><span>↗</span></a>
+          <a class="contact-pill" href="tel:+916304752558"><span>Phone: +91 63047 52558</span><span>↗</span></a>
+          <a class="contact-pill" href="https://www.linkedin.com/search/results/all/?keywords=Marripati%20Sahithi" target="_blank" rel="noopener"><span>LinkedIn: Marripati Sahithi</span><span>↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">© 2026 Marripati Sahithi · Computer Science Student &amp; Aspiring Photographer</div>
+</footer>
+
+</body>
+</html>
